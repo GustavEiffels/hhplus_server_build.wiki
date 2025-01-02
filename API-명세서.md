@@ -15,6 +15,14 @@
 
 <br>
 
+### PathVariable
+| Field          | Type               |Description|
+|---------------|---------------------|------------------------------|
+| userId  | Integer    | 사용자 Id |
+
+<br>
+
+
 ### RESPONSE
 
 **STATUS : 200**
@@ -24,7 +32,7 @@
   "tokenId": 12,
 }
 ```
-
+---
 **STATUS : 400 : NOT FOUND USER**
 ```json
 {
@@ -40,6 +48,9 @@
 }
 ```
 
+
+---
+---
 # 2. 예약 가능 날짜 조회 API
 콘서트 아이디를 활용하여 예약 가능한 콘서트 스케줄을 조회 합니다.
 <br>
@@ -65,6 +76,15 @@
 | concertId  | Integer    | 콘서트 Id |
 
 <br>
+
+### REQUEST
+```json
+{
+    "userId":1,
+    "tokenId":1,
+    "concertId":1
+}
+```
 
 
 ### RESPONSE
@@ -96,7 +116,7 @@
   ]
 }
 ```
-
+---
 **STATUS : 400 : NOT FOUND USER**
 ```json
 {
@@ -118,7 +138,8 @@
   "dateTime":"2025-01-31:12:00:00"
 }
 ```
-
+---
+---
 # 3. 예약 가능 좌석 조회 API
 콘서트 스케줄 아이디를 사용하여, 예약 가능한 좌석 정보를 조회 합니다.
 <br>
@@ -145,6 +166,15 @@
 
 <br>
 
+### REQUEST
+```json
+{
+    "userId":1,
+    "tokenId":1,
+    "scheduleId":1
+}
+```
+
 
 ### RESPONSE
 
@@ -166,7 +196,7 @@
   ]
 }
 ```
-
+---
 **STATUS : 400 : NOT FOUND USER**
 ```json
 {
@@ -188,7 +218,8 @@
   "dateTime":"2025-01-31:12:00:00"
 }
 ```
-
+---
+---
 # 4. 잔액 조회 API
 사용자의 Id 를 사용하여 사용가능한 포인트를 반환 합니다.
 <br>
@@ -224,7 +255,7 @@
   "point":12000
 }
 ```
-
+---
 **STATUS : 400 : NOT FOUND USER**
 ```json
 {
@@ -239,7 +270,8 @@
   "dateTime":"2025-01-31:12:00:00"
 }
 ```
-
+---
+---
 # 5. 잔액 충전 API
 사용자의 Id 를 사용하여 잔액을 충전 합니다.
 <br>
@@ -271,6 +303,13 @@
 
 <br>
 
+### REQUEST
+```json
+{
+    "point":1300
+}
+```
+
 
 ### RESPONSE
 
@@ -281,7 +320,7 @@
   "point":14000
 }
 ```
-
+---
 **STATUS : 400 : NOT FOUND USER**
 ```json
 {
@@ -296,7 +335,8 @@
   "dateTime":"2025-01-31:12:00:00"
 }
 ```
-
+---
+---
 # 6. 좌석 예약 API
 좌석 아이디를 사용하여 해당 좌석을 예약 합니다
 <br>
@@ -326,6 +366,14 @@
 
 <br>
 
+### REQUEST
+```json
+{
+    "userId":1,
+    "tokenId":1,
+    "seatId":1
+}
+```
 
 ### RESPONSE
 
@@ -344,7 +392,7 @@
   }
 }
 ```
-
+---
 **STATUS : 400 : NOT FOUND USER**
 ```json
 {
@@ -373,7 +421,8 @@
   "dateTime":"2025-01-31:12:00:00"
 }
 ```
-
+---
+---
 # 7. 결제 API
 예약 Id 리스트를 사용하여, 결제를 진행합니다.
 
@@ -405,6 +454,14 @@
 
 <br>
 
+### REQUEST
+```json
+{
+    "userId":1,
+    "tokenId":1,
+    "reservation_list":[2,3,4,5]
+}
+```
 
 ### RESPONSE
 
@@ -433,7 +490,7 @@
   ]
 }
 ```
-
+---
 **STATUS : 404 : NOT FOUND USER**
 ```json
 {
@@ -462,4 +519,5 @@
   "dateTime":"2025-01-31:12:00:00"
 }
 ```
-
+---
+---
